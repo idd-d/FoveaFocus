@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foveafocus"
+version = "0.1.0"
+description = "FoveaFocus screenshot grounding with Qwen3-VL and UI-TARS"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.9.1",
+    "transformers==4.57.6",
+    "Pillow==12.1.0",
+    "numpy==2.2.6",
+    "scipy==1.17.0",
+    "opencv-python-headless==4.13.0.90",
+    "httpx==0.28.1",
+    "openai==2.15.0",
+]
+
+[project.scripts]
+foveafocus = "foveafocus.__main__:main"
+
+[project.optional-dependencies]
+server = ["vllm==0.15.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["foveafocus*"]

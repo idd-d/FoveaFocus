@@ -1,0 +1,16 @@
+# 运行产物：结果目录整份不入库（含模型输入、截取图、逐题记录）
+/result/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 临时与日志
+*.log
+*.tmp
+.DS_Store
+build/
+dist/
