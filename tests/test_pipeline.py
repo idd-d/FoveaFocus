@@ -41,6 +41,14 @@ class GeometryTest(unittest.TestCase):
             self.assertEqual(message[0]['content'][1]['text'], point_prompt('Click the icon.'))
             self.assertEqual(norm1000("Action: click(start_box='(504,252)')", (1000,500)), [500.,500.])
             return
+        if BACKEND == 'gpt':
+            from foveafocus.core.gpt import SYSTEM, canonical_point, parse_point, point_prompt
+            self.assertEqual([m['role'] for m in message], ['system', 'user'])
+            self.assertEqual(message[0]['content'], SYSTEM)
+            self.assertEqual(message[1]['content'][1]['text'], point_prompt('Click the icon.'))
+            self.assertEqual(parse_point('Note: target icon\n{"x": 500, "y": 250}'), [500., 250.])
+            self.assertIn('[500.0, 250.0]', canonical_point('{"x": 500, "y": 250}'))
+            return
         system = message[0]['content'][0]['text']
         self.assertIn("The screen's resolution is 1000x1000.", system)
 

@@ -31,6 +31,9 @@ def point_messages(image, instruction):
     if BACKEND == 'uitars':
         from foveafocus.core.ui_tars import point_prompt
         return [{'role': 'user', 'content': [image_item(image), {'type': 'text', 'text': point_prompt(instruction)}]}]
+    if BACKEND == 'gpt':
+        from foveafocus.core.gpt import point_messages as gpt_point_messages
+        return gpt_point_messages(image, instruction)
     return [{"role": "system", "content": [{"type": "text", "text": NORMALIZED_SYSTEM}]},
             {"role": "user", "content": [image_item(image), {"type": "text", "text": instruction}]}]
 

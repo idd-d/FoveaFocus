@@ -121,6 +121,11 @@ def make_sender(client, cfg):
                 native['native_raw'] = raw
                 if stage in ('ground', 'cluster_warp', 'zoom', 'depth1', 'depth2') and len(pictures) == 1:
                     raw = canonical_point(raw, pictures[0]['size'])
+            elif BACKEND == 'gpt':
+                from foveafocus.core.gpt import canonical_point
+                native['native_raw'] = raw
+                if stage in ('ground', 'cluster_warp', 'zoom', 'depth1', 'depth2') and len(pictures) == 1:
+                    raw = canonical_point(raw)
             row = dict(stage=stage, raw=raw, **native, usage=usage, finish_reason=choice.finish_reason,
                        seconds=sum(a['seconds'] for a in history['attempts']), network_calls=len(history['attempts']),
                        cache_key=key, error_types=[a['error_type'] for a in history['attempts'] if 'error_type' in a],

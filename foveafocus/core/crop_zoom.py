@@ -110,6 +110,9 @@ def zoom_messages(png, instruction):
         return [{'role': 'user', 'content': [
             {'type': 'image_url', 'image_url': {'url': 'data:image/png;base64,' + data}},
             {'type': 'text', 'text': point_prompt(instruction)}]}]
+    if BACKEND == 'gpt':
+        from foveafocus.core.gpt import zoom_messages as gpt_zoom_messages
+        return gpt_zoom_messages(png, instruction)
     prompt = (f'For this zoomed-in screenshot, identify the precise point that best matches '
               f'the instruction: "{instruction}". ' + COORD_NOTE)
     return [{'role': 'system', 'content': [

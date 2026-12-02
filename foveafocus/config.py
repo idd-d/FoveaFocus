@@ -10,8 +10,8 @@ from foveafocus.core.common import image_hash
 ROOT = Path(__file__).resolve().parents[1]
 BACKEND = os.environ.get('FOVEAFOCUS_BACKEND', 'qwen3')
 if BACKEND not in MODEL_NAMES:
-    raise ValueError(f'Unknown FOVEAFOCUS_BACKEND {BACKEND!r}. Choose qwen3 or uitars.')
-MODEL_NAME = MODEL_NAMES[BACKEND]
+    raise ValueError(f"Unknown FOVEAFOCUS_BACKEND {BACKEND!r}. Choose {', '.join(MODEL_NAMES)}.")
+MODEL_NAME = os.environ.get('FOVEAFOCUS_MODEL_NAME', MODEL_NAMES[BACKEND]) if BACKEND == 'gpt' else MODEL_NAMES[BACKEND]
 MODEL_DIR = Path(os.environ.get('FOVEAFOCUS_MODEL_DIR', ROOT.parent / 'models' / MODEL_NAME)).expanduser().resolve()
 if BACKEND == 'uitars':
     from foveafocus.core.ui_tars import STRIDE as VISUAL_STRIDE
